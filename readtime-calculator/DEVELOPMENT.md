@@ -2,43 +2,49 @@
 
 This guide describes the internal structure and the basic development workflow for ReadTime Calculator.
 
-## Project structure
+## Repository structure
 
 ```text
-readtime-calculator/
-├── readtime_calculator/
-│   ├── __init__.py
-│   └── calculator.py
-├── tests/
-│   └── test_calculator.py
+repository root/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
-│   └── pull_request_template.md
-├── PROPOSAL.md
-├── README.md
+│   ├── pull_request_template.md
+│   └── workflows/tests.yml
+├── readtime-calculator/
+│   ├── readtime_calculator/
+│   │   ├── __init__.py
+│   │   └── calculator.py
+│   ├── tests/test_calculator.py
+│   ├── PROPOSAL.md
+│   ├── README.md
+│   ├── CONTRIBUTING.md
+│   ├── DEVELOPMENT.md
+│   ├── LICENSE
+│   └── pyproject.toml
+├── .gitignore
 ├── CONTRIBUTING.md
 ├── LICENSE
-└── pyproject.toml
+└── README.md
 ```
 
 ## Main function
 
-The public function is `reading_time(text, words_per_minute=200)`.
+The public function is `reading_time(text, words_per_minute=200)`. It accepts a string and a positive integer reading speed, counts words separated by whitespace, returns `0` for empty or whitespace-only text, and rounds partial minutes up.
 
-- It accepts text and a positive integer reading speed.
-- It counts words separated by whitespace.
-- It returns `0` for empty or whitespace-only text.
-- It rounds partial minutes up.
-- It raises clear exceptions for invalid argument types or a non-positive speed.
+It raises `TypeError` for an invalid text type or speed type (including booleans), and `ValueError` for a speed that is zero or negative.
 
 ## Local development workflow
 
-1. Create a feature branch.
-2. Make one focused change.
-3. Add tests for the changed behavior.
-4. Run `python -m pytest -v`.
-5. Update the README if usage changes.
-6. Open a pull request linked to the relevant issue.
+From the repository root:
+
+1. Run `cd readtime-calculator`.
+2. Create and activate a virtual environment.
+3. Install the package with `python -m pip install -e .` and pytest with `python -m pip install pytest`.
+4. Create a feature branch before making a change.
+5. Add tests for changed behavior.
+6. Run `python -m pytest -v`.
+7. Update the README if user-facing behavior changes.
+8. Open a pull request linked to the relevant issue.
 
 ## Quality expectations
 
