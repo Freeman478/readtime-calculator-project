@@ -8,7 +8,7 @@ The project source code, tests, proposal, and detailed documentation are in the 
 
 ```bash
 git clone https://github.com/Freeman478/readtime-calculator-project.git
-cd readtime-calculator/readtime-calculator
+cd readtime-calculator-project/readtime-calculator
 python -m venv .venv
 ```
 
