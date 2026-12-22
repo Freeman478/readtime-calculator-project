@@ -1,24 +1,26 @@
 # Contributing to ReadTime Calculator
 
-Thank you for your interest in improving ReadTime Calculator. This document explains how to contribute to this project.
+Thank you for your interest in improving ReadTime Calculator.
 
-## 1. Project purpose
+## Project purpose
 
-ReadTime Calculator is a small Python tool that estimates how many minutes a text may take to read. Contributions should support this purpose and keep the tool simple for students, bloggers, and writers.
+ReadTime Calculator is a small Python tool that estimates how many minutes a text may take to read. Contributions should keep the tool simple for students, bloggers, and writers.
 
-## 2. Before making a change
+## Before making a change
 
 - Check the existing GitHub issues to see whether the problem or idea has already been reported.
 - For a new feature or bug fix, open an issue and describe the problem.
-- For this course assignment, link the implementation pull request to its issue.
+- Link the implementation pull request to its issue.
 
-## 3. Development setup
+## Development setup
 
 Use Python 3.10 or newer.
 
+Clone the repository and enter the project directory:
+
 ```bash
-git clone https://github.com/YOUR-GITHUB-USERNAME/readtime-calculator.git
-cd readtime-calculator
+git clone https://github.com/Freeman478/readtime-calculator-project.git
+cd readtime-calculator-project/readtime-calculator
 python -m venv .venv
 ```
 
@@ -41,7 +43,7 @@ python -m pip install -e .
 python -m pip install pytest
 ```
 
-## 4. Branch and code rules
+## Branch and code rules
 
 - Do not make assignment changes directly on `main`.
 - Create a separate branch, for example `feature/reading-time` or `fix/input-validation`.
@@ -50,7 +52,7 @@ python -m pip install pytest
 - Add or update docstrings when changing public functions.
 - Keep runtime dependencies at zero unless a new dependency is necessary and explained.
 
-## 5. Testing requirements
+## Testing requirements
 
 Run the complete test suite before opening a pull request:
 
@@ -58,15 +60,15 @@ Run the complete test suite before opening a pull request:
 python -m pytest -v
 ```
 
-When changing `reading_time()`, add tests for relevant normal input, empty or whitespace-only text, minute boundaries, custom reading speeds, and invalid input.
+When changing `reading_time()`, add tests for normal input, empty or whitespace-only text, minute boundaries, custom reading speeds, and invalid input.
 
 A contribution is ready for review when all tests pass.
 
-## 6. Documentation
+## Documentation
 
 Update `README.md` whenever user-facing behavior, installation, or usage changes. Include a short runnable example when adding a public feature.
 
-## 7. Pull request checklist
+## Pull request checklist
 
 A pull request should explain:
 
@@ -77,8 +79,6 @@ A pull request should explain:
 
 Do not include passwords, API keys, access tokens, or other private information.
 
-## 8. Review process
+## Review process
 
 Reviewers should check correctness, readability, tests, and documentation. Be respectful and explain the reason for each requested change.
-
-Thank you for helping keep ReadTime Calculator useful and easy to understand.

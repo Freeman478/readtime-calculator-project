@@ -8,11 +8,12 @@ Students, bloggers, and writers often want to show an approximate reading time. 
 
 ## Features
 
-- Counts words in a text.
+- Counts words separated by whitespace.
 - Estimates reading time using a configurable reading speed.
+- Uses a default reading speed of 200 words per minute.
 - Rounds partial minutes up so non-empty short texts show at least 1 minute.
 - Returns `0` for empty or whitespace-only text.
-- Validates incorrect input.
+- Validates incorrect input with clear exceptions.
 
 ## Requirements
 
@@ -21,11 +22,11 @@ Students, bloggers, and writers often want to show an approximate reading time. 
 
 ## Setup
 
-Clone the repository and enter its folder:
+Clone this repository and enter the project folder:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/readtime-calculator.git
-cd readtime-calculator
+git clone https://github.com/Freeman478/readtime-calculator-project.git
+cd readtime-calculator-project/readtime-calculator
 ```
 
 Create and activate a virtual environment (recommended):
@@ -79,13 +80,13 @@ reading_time("one two three four five six", words_per_minute=3)
 
 ## Run the tests
 
-From the project root:
+From the `readtime-calculator` project folder:
 
 ```bash
 python -m pytest -v
 ```
 
-The test suite checks empty input, whitespace, normal text, a minute boundary, rounding, custom speed, and invalid input.
+The test suite covers empty and whitespace-only input, normal text, exact and partial minute boundaries, custom speeds, invalid text, invalid speed types (including booleans), and Unicode whitespace.
 
 ## Project scope
 

@@ -32,17 +32,21 @@ def test_custom_reading_speed():
 
 
 def test_rejects_non_string_text():
-    with pytest.raises(TypeError):
+    with pytest.raises(TypeError, match="text must be a string"):
         reading_time(123)
 
 
-def test_rejects_zero_or_negative_speed():
-    with pytest.raises(ValueError):
-        reading_time("some text", 0)
-    with pytest.raises(ValueError):
-        reading_time("some text", -10)
+@pytest.mark.parametrize("speed", [0, -1, -200])
+def test_rejects_zero_or_negative_speed(speed):
+    with pytest.raises(ValueError, match="greater than zero"):
+        reading_time("some text", speed)
 
 
-def test_rejects_non_integer_speed():
-    with pytest.raises(TypeError):
-        reading_time("some text", 2.5)
+@pytest.mark.parametrize("speed", [2.5, "200", None, True, False])
+def test_rejects_non_integer_speed(speed):
+    with pytest.raises(TypeError, match="must be an integer"):
+        reading_time("some text", speed)
+
+
+def test_accepts_unicode_whitespace_between_words():
+    assert reading_time("hello\u00a0world") == 1
