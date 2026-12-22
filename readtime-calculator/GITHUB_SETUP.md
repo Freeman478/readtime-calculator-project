@@ -1,19 +1,32 @@
 # GitHub setup checklist
 
-This project folder is prepared locally. To complete the GitHub-specific parts of the assignment:
+The repository is already named `readtime-calculator-project` and is public. The source project is stored in the `readtime-calculator/` subfolder.
 
-1. Create a **public** repository named `readtime-calculator` on your GitHub account. Do not add a second README or license if you upload these files.
-2. Replace `YOUR NAME` and `YOUR-GITHUB-USERNAME` in `PROPOSAL.md`, `LICENSE`, and `pyproject.toml`.
-3. Upload the files to the repository, or push this folder from your computer.
-4. Create GitHub issue #1 with the title **Add reading-time estimation function** and link it to the work.
-5. Create a feature branch named `feature/reading-time`.
-6. Make at least five meaningful commits. Suggested commit messages:
-   - `Add project proposal and repository structure`
-   - `Implement reading time calculation`
-   - `Add input validation`
-   - `Add automated reading time tests`
-   - `Document setup and usage`
-7. Open one pull request from the feature branch into `main`. Use the PR template and include `Closes #1`.
-8. Ask a classmate or instructor for the assigned pull request to review. Part D must be submitted as a real GitHub review with at least five specific line comments, at least one positive comment, a summary, and a decision.
+## Completed in GitHub
 
-The commit messages above are a suggested plan, not evidence that commits have already been created. The repository, issue, branch, pull request, and classmate review must be created on GitHub by an authenticated account.
+- Public repository: `Freeman478/readtime-calculator-project`.
+- Issue #1: **Add reading-time estimation function**.
+- Feature branch: `feature/reading-time`.
+- A separate feature branch is used; do not make assignment changes directly on `main`.
+- Root `.gitignore`, README, MIT license, contribution entry point, pull request template, issue template, and GitHub Actions test workflow are present.
+
+## Remaining submission steps
+
+1. Check the `feature/reading-time` changes and the Actions test result.
+2. Open one pull request from `feature/reading-time` into `main` and include `Closes #1` in its description.
+3. Make sure the pull request has at least five meaningful commits. The actual history, not a suggested list, is the evidence.
+4. Ask a classmate or instructor which pull request you must review.
+5. Submit a real GitHub review on that classmate's pull request with at least five line-specific comments, at least one positive comment, a summary, and a decision.
+
+Part D must be based on the assigned student's real code. Do not invent comments or a review link.
+
+## Project location
+
+Run setup and tests from the project folder:
+
+```bash
+cd readtime-calculator
+python -m pip install -e .
+python -m pip install pytest
+python -m pytest -v
+```
